@@ -15,7 +15,7 @@
 
   "icons": [
       {
-        "src": "/nearspark/img/icon.png",
+        "src": "/nearspark/img/NearSparkLogo.png",
         "type": "image/png",
         "sizes": "700x700"
       }
