@@ -1,30 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NearSpark</title>
-  <link rel="canonical" href="https://petersbored580-dot.github.io/nearspark/" />
-  <link rel="manifest" href="/nearspark/manifest.webmanifest">
-  <link rel="stylesheet" href="css/main.css">
-</head>
-<body>
-  <div class="sidenav">
-    <img src="img/NearSPLong.png" alt="NearSpark" style="width:100%">
-    <button id="sidenavSize"></button>
-  </div>
-  <div class="main">
-
-  </div>
-  <script src="js/sidenav.js"></script>
-  <script src="js/main.js"></script>
-  <script>
-      if (navigator.serviceWorker) {
-        navigator.serviceWorker.register (
-          '/nearspark/sw.js',
-          {scope: '/nearspark/'}
-        )
-      }
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nearspark</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
