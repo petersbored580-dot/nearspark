@@ -21,12 +21,12 @@ document.addEventListener('mousemove', (event) => {
             if (event.clientX > lastX) {
                 if (navSize <= 400) {
                     navSize += (event.clientX - lastX);
-                    sidenav.style.width = navSize + "px";       
+                    sidenav.style = {{width: navSize + "px"}};       
                 }
             } else if (event.clientX < lastX) {
                 if (navSize >= 60) {
                     navSize -= (lastX - event.clientX);
-                    sidenav.style.width = navSize + "px";
+                    sidenav.style = {{width: navSize + "px"}};
                 }
             }   
         }

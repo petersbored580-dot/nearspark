@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: 'nearspark', // <--- 👀
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
@@ -12,4 +13,5 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  
 })
