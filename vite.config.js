@@ -2,6 +2,8 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig(({mode}) => ({
@@ -11,6 +13,7 @@ export default defineConfig(({mode}) => ({
   },
   plugins: [
     react(),
+    tailwindcss(),
     babel({ presets: [reactCompilerPreset()] }),
     //service worker from https://vite-pwa-org.netlify.app/guide/ generator
     VitePWA({
@@ -52,5 +55,7 @@ export default defineConfig(({mode}) => ({
       }
     })
   ],
-  
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) }
+  }
 }))

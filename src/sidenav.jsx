@@ -1,12 +1,34 @@
 import { useState } from 'react'
-import { useRef } from 'react';
+import { useRef } from 'react'
 import longLogo from './assets/NearSPLong.png'
+import { useNavigate } from 'react-router-dom'
+
+//mui
+import Button from '@mui/material/Button'
+import Stack from '@mui/material/Stack'
 
 
 function SideNav() {
 	//size controller
 	const [navSize, setNavSize] = useState(10);   
-	const drag = useRef(null);                    
+	const drag = useRef(null);   
+	const navigate = useNavigate();
+	
+	const goToSaved = () => {
+		navigate("/nearspark/saved")
+	}
+	
+	const goToSearch = () => {
+		navigate("/nearspark")
+	}
+
+	const goToOrganize = () => {
+		navigate("/nearspark/organize")
+	}
+
+	const goToSettings = () => {
+		navigate("/nearspark/settings")
+	}
 
 	const startDrag = (e) => {
 		e.currentTarget.setPointerCapture(e.pointerId)
@@ -26,17 +48,21 @@ function SideNav() {
 
 	return (
 		<div className="sidenav" style={{ width: `${navSize}%` }}>
-			<img src={longLogo} alt="NearSpark" style={{ width: '100%' }} />
-			<button
-				id="sidenavSize"
-				style={{ touchAction: 'none' }}
-				onPointerDown={startDrag}
-				onPointerMove={onDrag}
-				onPointerUp={stopDrag}
-				onPointerCancel={stopDrag}
-			>
-				Placeholder Button
-			</button>
+				<img src={longLogo} alt="NearSpark" style={{ width: '100%' }} />
+				<Button
+					id="sidenavSize"
+					style={{ touchAction: 'none' }}
+					onPointerDown={startDrag}
+					onPointerMove={onDrag}
+					onPointerUp={stopDrag}
+					onPointerCancel={stopDrag}
+				>
+					Placeholder Button
+				</Button>
+				<Button onClick={goToSearch}> Search </Button>
+				<Button onClick={goToSaved}> Saved </Button>
+				<Button onClick={goToOrganize}> Organize </Button>
+				<Button onClick={goToSettings}> Settings </Button>
 		</div>
 	)
 }

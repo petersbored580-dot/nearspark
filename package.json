@@ -15,13 +15,25 @@
     "generate-pwa-assets": "pwa-assets-generator"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/roboto": "^5.3.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.95.0",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "shadcn": "^4.24.1",
+    "shebang-regex": "^4.0.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.19",
@@ -36,6 +48,6 @@
     "gh-pages": "^6.3.0",
     "oxlint": "^1.97.0",
     "vite": "^8.4.3",
-    "vite-plugin-pwa": "^2.0.0"
+    "vite-plugin-pwa": "^1.3.0"
   }
 }

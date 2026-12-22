@@ -1,10 +1,5 @@
 import { useState } from 'react'
-import { StrictMode } from 'react'
-
-
-import './App.css'
-import PWABadge from './components/PWABadge.jsx'
-import SideNav from './sidenav.jsx'
+import './Search.css'
 import icon from './assets/NearSparkIcon.png'
 import googleIcon from './assets/extra/Google_Favicon_2025.svg'
 
@@ -29,7 +24,10 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 
-function App() {
+//webberui background
+import { ConstellationBackground } from "@/components/ui/constellation-background";
+
+function Search() {
   //handling search screen
   const [search, setSearch] = useState('');
   const searchChange = (event) => {
@@ -51,10 +49,13 @@ function App() {
 
   return (
     <>
-        <StrictMode>
-          <SideNav />
-        </StrictMode>
-        <PWABadge />
+        <ConstellationBackground
+          particleCount={200}
+          linkDistance={70}
+          speed={0.3}
+          mouseRadius={70}
+          color={"#ff0000"}
+        >
         <Box className="searchScreen">
           <Typography variant="h1">
             Search Nearby
@@ -107,6 +108,7 @@ function App() {
                   <MenuItem value={'Internship'}>Internship</MenuItem>
                   <MenuItem value={'Program'}>Program</MenuItem>
                   <MenuItem value={'Camp'}>Camp</MenuItem>
+                  <MenuItem value={'Other'}>Other</MenuItem>
                 </Select>
               </FormControl>
             </Stack>
@@ -116,9 +118,10 @@ function App() {
             Go
           </Button>
         </Box>
+        </ConstellationBackground>
     </>
   )
 }
 
 
-export default App
+export default Search
