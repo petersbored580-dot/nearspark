@@ -1,4 +1,4 @@
-.sidenav {
+/* sidenav css */.sidenav {
   height: 100%; 
   width: 8%; 
   position: fixed; 
@@ -8,6 +8,8 @@
   background-color: #000000; 
   overflow-x: hidden; 
   padding-top: 20px;
+  max-width: 400px;
+  min-width: 150px;
 }
 
 .sidenav a {
@@ -31,4 +33,11 @@
 @media screen and (max-height: 450px) {
   .sidenav {padding-top: 5px;}
   .sidenav a {font-size: 18px;}
+}
+
+/* search css */
+
+
+MenuItem {
+  img { float: right; width: 900px; }
 }

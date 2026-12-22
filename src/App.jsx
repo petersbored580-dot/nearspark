@@ -1,15 +1,53 @@
 import { useState } from 'react'
 import { StrictMode } from 'react'
 
+
 import './App.css'
-// import useOnlineStatus from './hooks/useOnlineStatus.js'
-// import InstallPrompt from './components/install.jsx'
-// import Offline from './components/offline.jsx'
 import PWABadge from './components/PWABadge.jsx'
 import SideNav from './sidenav.jsx'
+import icon from './assets/NearSparkIcon.png'
+import googleIcon from './assets/extra/Google_Favicon_2025.svg'
+
+//material ui imports
+import '@fontsource/roboto/300.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/700.css';
+import Box from '@mui/material/Box';
+import TextField from '@mui/material/TextField';
+import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
+import Stack from '@mui/material/Stack';
+import Button from '@mui/material/Button';
+import SearchIcon from '@mui/icons-material/Search';
+import QuestionMarkIcon from '@mui/icons-material/QuestionMark';
+import IconButton from '@mui/material/IconButton';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
+import Select from '@mui/material/Select';
 
 function App() {
-  // const isOnline = useOnlineStatus();
+  //handling search screen
+  const [search, setSearch] = useState('');
+  const searchChange = (event) => {
+    setSearch(event.target.value);
+  };
+
+    //more filtering dropdown
+  const [moreButtonText, setMoreButtonText] = useState('More')
+  const [moreVisible, setMoreVisible] = useState('none')
+  const moreClick = () => {
+    setMoreButtonText(moreButtonText === 'Close' ? 'More' : 'Close')
+    setMoreVisible(moreVisible === 'block' ? 'none' : 'block')
+  }
+  const [filterType, setFilterType] = useState('')
+  const typeChange = (event) => {
+    setFilterType(event.target.value)
+  }
+
 
   return (
     <>
@@ -17,160 +55,70 @@ function App() {
           <SideNav />
         </StrictMode>
         <PWABadge />
-      {/* {!isOnline && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          width: '100%',
-          backgroundColor: '#ff6b6b',
-          color: 'white',
-          padding: '10px',
-          textAlign: 'center',
-          zIndex: 1000
-        }}>
-          You are currently offline
-        </div>
-      )}
-
-      {!isOnline ? (
-        <Offline />
-      ) : (
-        <StrictMode>
-          <SideNav />
-        </StrictMode>
-        
-        // <div className="main">
-
-        // </div>
-      )}
-      <InstallPrompt /> */}
+        <Box className="searchScreen">
+          <Typography variant="h1">
+            Search Nearby
+          </Typography>
+          <Stack direction="row"
+          sx={{
+            width: 'fit-content',
+            mx: 'auto',
+          }}
+          spacing={2}
+          >
+            <ToggleButtonGroup
+                value={search}
+                exclusive
+                onChange={searchChange}
+                aria-label="search change">
+              <ToggleButton value="ns" aria-label="NearSpark">
+                <img src={icon} style={{maxWidth: '20px'}}></img>&nbsp;
+                NearSpark
+              </ToggleButton>
+              <ToggleButton value="google" aria-label="Google">
+                <img src={googleIcon} style={{maxWidth: '20px'}}></img>
+                &nbsp;Google
+              </ToggleButton>
+            </ToggleButtonGroup>
+            <IconButton color="primary" aria-label="filter">
+              <QuestionMarkIcon />
+            </IconButton>
+          </Stack>
+          <Button size="large" onClick={moreClick}>{moreButtonText}</Button>
+          <Container maxWidth="sm" style={{display: moreVisible}}>
+            <Stack direction="row"
+            sx={{
+              width: 'fit-content',
+              mx: 'auto',
+            }}
+            spacing={2}
+            >
+              <TextField label="Keywords" variant="outlined" />
+              <TextField label="Location" variant="outlined" />
+              <FormControl fullWidth>
+                <InputLabel>Type</InputLabel>
+                <Select
+                  value={filterType}
+                  label="Type"
+                  onChange={typeChange}
+                >
+                  <MenuItem value={'Volunteer'}>Volunteer</MenuItem>
+                  <MenuItem value={'Club'}>Club</MenuItem>
+                  <MenuItem value={'Internship'}>Internship</MenuItem>
+                  <MenuItem value={'Program'}>Program</MenuItem>
+                  <MenuItem value={'Camp'}>Camp</MenuItem>
+                </Select>
+              </FormControl>
+            </Stack>
+          </Container>
+          <br></br><br></br>
+          <Button variant="outlined" endIcon={<SearchIcon />}>
+            Go
+          </Button>
+        </Box>
     </>
   )
 }
 
 
 export default App
-
-
-// import { useState } from 'react'
-// import heroImg from './assets/hero.png'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from './assets/vite.svg'
-// import './App.css'
-
-// function App() {
-//   const [count, setCount] = useState(0)
-
-//   return (
-//     <>
-//       <section id="center">
-//         <div className="hero">
-//           <img src={heroImg} className="base" width="170" height="179" alt="" />
-//           <img src={reactLogo} className="framework" alt="React logo" />
-//           <img src={viteLogo} className="vite" alt="Vite logo" />
-//         </div>
-//         <div>
-//           <h1>Get started</h1>
-//           <p>
-//             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-//           </p>
-//         </div>
-//         <button
-//           type="button"
-//           className="counter"
-//           onClick={() => setCount((count) => count + 1)}
-//         >
-//           Count is {count}
-//         </button>
-//       </section>
-
-//       <div className="ticks"></div>
-
-//       <section id="next-steps">
-//         <div id="docs">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#documentation-icon"></use>
-//           </svg>
-//           <h2>Documentation</h2>
-//           <p>Your questions, answered</p>
-//           <ul>
-//             <li>
-//               <a href="https://vite.dev/" target="_blank">
-//                 <img className="logo" src={viteLogo} alt="" />
-//                 Explore Vite
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://react.dev/" target="_blank">
-//                 <img className="button-icon" src={reactLogo} alt="" />
-//                 Learn more
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//         <div id="social">
-//           <svg className="icon" role="presentation" aria-hidden="true">
-//             <use href="/icons.svg#social-icon"></use>
-//           </svg>
-//           <h2>Connect with us</h2>
-//           <p>Join the Vite community</p>
-//           <ul>
-//             <li>
-//               <a href="https://github.com/vitejs/vite" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#github-icon"></use>
-//                 </svg>
-//                 GitHub
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://chat.vite.dev/" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#discord-icon"></use>
-//                 </svg>
-//                 Discord
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://x.com/vite_js" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#x-icon"></use>
-//                 </svg>
-//                 X.com
-//               </a>
-//             </li>
-//             <li>
-//               <a href="https://bsky.app/profile/vite.dev" target="_blank">
-//                 <svg
-//                   className="button-icon"
-//                   role="presentation"
-//                   aria-hidden="true"
-//                 >
-//                   <use href="/icons.svg#bluesky-icon"></use>
-//                 </svg>
-//                 Bluesky
-//               </a>
-//             </li>
-//           </ul>
-//         </div>
-//       </section>
-
-//       <div className="ticks"></div>
-//       <section id="spacer"></section>
-//     </>
-//   )
-// }
-
-// export default App
