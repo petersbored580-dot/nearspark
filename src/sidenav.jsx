@@ -17,7 +17,7 @@ function SideNav() {
 		if (!drag.current) return;
 		const movedPercent = (e.clientX - drag.current.x) / window.innerWidth * 100;
 		const newSize = drag.current.size + movedPercent;
-		setNavSize(Math.min(13, Math.max(3, newSize)));
+		setNavSize(Math.min(15, Math.max(5, newSize)));
 	};
 
 	const stopDrag = () => {

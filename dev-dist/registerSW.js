@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/nearspark/dev-sw.js?dev-sw', { scope: '/nearspark/', type: 'classic' })

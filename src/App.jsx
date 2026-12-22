@@ -2,19 +2,48 @@ import { useState } from 'react'
 import { StrictMode } from 'react'
 
 import './App.css'
+// import useOnlineStatus from './hooks/useOnlineStatus.js'
+// import InstallPrompt from './components/install.jsx'
+// import Offline from './components/offline.jsx'
+import PWABadge from './components/PWABadge.jsx'
 import SideNav from './sidenav.jsx'
 
 function App() {
-
+  // const isOnline = useOnlineStatus();
 
   return (
     <>
-      <StrictMode>
+        <StrictMode>
           <SideNav />
-      </StrictMode>,
-      <div className="main">
+        </StrictMode>
+        <PWABadge />
+      {/* {!isOnline && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          width: '100%',
+          backgroundColor: '#ff6b6b',
+          color: 'white',
+          padding: '10px',
+          textAlign: 'center',
+          zIndex: 1000
+        }}>
+          You are currently offline
+        </div>
+      )}
 
-      </div>
+      {!isOnline ? (
+        <Offline />
+      ) : (
+        <StrictMode>
+          <SideNav />
+        </StrictMode>
+        
+        // <div className="main">
+
+        // </div>
+      )}
+      <InstallPrompt /> */}
     </>
   )
 }
