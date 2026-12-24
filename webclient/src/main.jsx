@@ -1,5 +1,5 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+//connecting back with front: https://www.geeksforgeeks.org/reactjs/how-to-connect-django-with-reactjs/
+
 import './index.css'
 import ReactDOM from 'react-dom/client';
 import { Route, Routes, useNavigate, BrowserRouter } from "react-router-dom";
