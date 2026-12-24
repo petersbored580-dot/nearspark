@@ -1,0 +1,12 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'savedOps/style.css' %}">
+{% if latest_card_list %}
+    <ul>
+    {% for card in latest_card_list %}
+        <li><a href="{% url 'savedOps:detail' card.id %}">{{ card.name }}</a></li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No cards are available.</p>
+{% endif %}
