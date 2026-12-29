@@ -122,12 +122,21 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
+  margin-left: var(--sidebar-width, 0px);
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.sidenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100svh;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;

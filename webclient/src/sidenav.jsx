@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import longLogo from './assets/NearSPLong.png'
 import { useNavigate } from 'react-router-dom'
 
@@ -7,12 +6,17 @@ import { useNavigate } from 'react-router-dom'
 import Button from '@mui/material/Button'
 import Stack from '@mui/material/Stack'
 
-
 function SideNav() {
 	//size controller
 	const [navSize, setNavSize] = useState(10);   
 	const drag = useRef(null);   
 	const navigate = useNavigate();
+
+	useEffect(() => {
+		const page = document.documentElement;
+		page.style.setProperty('--sidebar-width', `max(${navSize}vw, 200px)`);
+		return () => page.style.removeProperty('--sidebar-width');
+	}, [navSize]);
 	
 	const goToSaved = () => {
 		navigate("/nearspark/saved")

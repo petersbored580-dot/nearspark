@@ -1,0 +1,16 @@
+.opCardList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10vw, 1fr));
+    gap: 20px;
+}
+
+#newButton {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 1000;
+}
+
+.react-datepicker-wrapper {
+    width: 100%;
+}
