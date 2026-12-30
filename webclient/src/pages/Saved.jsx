@@ -16,9 +16,13 @@ import TextField from '@mui/material/TextField';
 import FormGroup from '@mui/material/FormGroup';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+
+import DisplayError from '@/components/displayError';
 
 const addCard = () => {
 
@@ -33,9 +37,13 @@ class Saved extends React.Component {
         createLocation: "",
         createLocationQuery: "",
         createLocationResults: [],
+        error: null,
+        deleteAlert: false,
+        editId: null,
+        editName: "",
     };
 
-    handleCreateOpen = () => this.setState({ createOpen: true });
+    handleCreateOpen = () => this.setState({ createOpen: true, editName: "" });
     handleCreateClose = () =>
     this.setState({
         createOpen: false,
@@ -45,13 +53,23 @@ class Saved extends React.Component {
         createOnline: false,
         createStartDate: new Date(),
     });
+    handleEditOpen = (card) => this.setState({
+        createOpen: true,
+        editId: card.id,
+        editName: card.name,
+        createOnline: card.online,
+        createLocation: card.location || "",
+        createStartDate: card.occuring ? new Date(card.occuring) : null,
+    });
+    handleDeleteOpen = (id) => this.setState({ deleteAlert: true, deleteId: id });
+    handleDeleteClose = () => this.setState({deleteAlert: false});
     handleCreateDate = (date) => this.setState({ createStartDate: date });
     
     //photon stuff
     componentDidUpdate(prevProps, prevState) {
         if (prevState.createLocationQuery !== this.state.createLocationQuery) {
         this.cancel();
-        this.search();
+        this.searchPhoton();
         }
     }
 
@@ -62,7 +80,6 @@ class Saved extends React.Component {
     cancel() {
         clearTimeout(this.timer);
         this.controller?.abort();
-
     }
 
 
@@ -72,20 +89,41 @@ class Saved extends React.Component {
         const { createOnline, createLocation, createStartDate } = this.state;
 
         try {
-            const res = await axios.post('http://localhost:8000/wel/', {
-            name: formData.get('opName'),
-            online: createOnline,
-            location: createOnline ? '' : createLocation,
-            occuring: createStartDate.toISOString(),
-            });
-            this.setState((state) => ({ cards: [...state.cards, res.data] }));
+            const { editId } = this.state;
+            const body = {
+                name: formData.get('opName'),
+                online: createOnline,
+                location: createOnline ? '' : createLocation,
+                occuring: createStartDate?.toISOString() ?? null,
+            };
+            const res = editId !== null
+                ? await axios.patch(`http://localhost:8000/wel/${editId}/`, body)
+                : await axios.post('http://localhost:8000/wel/', body);
+            this.setState((state) => ({
+                cards: editId !== null
+                    ? state.cards.map(c => c.id === editId ? res.data : c)
+                    : [...state.cards, res.data],
+            }));
             this.handleCreateClose();
         } catch (err) {
-            console.error(err.response?.data || err);
+            const data = err.response?.data;
+            this.setState({ error: data ? JSON.stringify(data) : err.message });
         }
     };
 
-    search() {
+
+    createDelete = async () => {
+        const { deleteId } = this.state;
+        try {
+            await axios.delete(`http://localhost:8000/wel/${deleteId}/`);
+            this.setState((state) => ({ cards: state.cards.filter(c => c.id !== deleteId) }));
+            this.handleDeleteClose();
+        } catch (err) {
+            this.setState({ error: err.message });
+        }
+    };
+
+    searchPhoton() {
         const { createLocationQuery } = this.state;
         if (createLocationQuery.length < 3) {
         this.setState({ createLocationResults: [] });
@@ -116,6 +154,7 @@ class Saved extends React.Component {
     render() {
         return (
             <>
+                <DisplayError message={this.state.error} />
                 <div id="newButton">
                     <IconButton aria-label="new" onClick={this.handleCreateOpen}>
                         <AddIcon></AddIcon>
@@ -127,7 +166,7 @@ class Saved extends React.Component {
                             Make a new opportunity
                         </DialogContentText>
                         <form onSubmit={this.handleCreateSubmit} id="subscription-form">
-                            <TextField autoFocus required margin="dense" name="opName" label="Name" type="name" fullWidth variant="standard"/>
+                            <TextField autoFocus required margin="dense" name="opName" label="Name" type="name" fullWidth variant="standard" defaultValue={this.state.editName}/>
                             <FormControlLabel
                                 control={
                                     <Checkbox
@@ -195,18 +234,30 @@ class Saved extends React.Component {
                 <div className="opCardList">
                     {this.state.cards.map(card => (
                         <Card key={card.id} sx={{ mb: 2 }} className="opCard">
-                            <CardContent>
-                                <h2>{card.name}</h2>
-                                <p>{
-                                card.online ? 'Online' : `In Person : ${card.location || 'No Location'}`}</p>
-                                <p>{new Date(card.occuring).toLocaleString([], {year: 'numeric',
-                                month: 'short',
-                                day: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit'})}</p>
-                            </CardContent>
+                        <CardContent>
+                            <h2>{card.name}</h2>
+                            <p>{card.online ? 'Online' : `In Person : ${card.location || 'No Location'}`}</p>
+
+                            {card.occuring && (
+                                <p>{new Date(card.occuring).toLocaleString([], {
+                                    year: 'numeric', month: 'short', day: 'numeric',
+                                    hour: '2-digit', minute: '2-digit'
+                                })}</p>
+                            )}
+
+                            <IconButton onClick={() => this.handleDeleteOpen(card.id)}><DeleteIcon /></IconButton>
+                            <IconButton onClick={() => this.handleEditOpen(card)}><EditIcon /></IconButton>
+                        </CardContent>
                         </Card>
                     ))}
+                    <Dialog open={this.state.deleteAlert} onClose={this.handleDeleteClose}>
+                        <DialogTitle>Are you sure?</DialogTitle>
+                        <DialogContent>
+                            <DialogContentText>Your deleting this card.</DialogContentText>
+                            <Button onClick={this.handleDeleteClose}>Cancel</Button> 
+                            <Button color="error" onClick={this.createDelete}>Delete</Button>
+                        </DialogContent>
+                    </Dialog>
                 </div>
             </>
         );

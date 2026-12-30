@@ -8,9 +8,11 @@ import SideNav from "./SideNav";
 import Search from "./Search";
 import Saved from "./pages/Saved";
 import Organize from "./pages/Organize";
-import Settings from "./pages/Settings"
+import Settings from "./pages/Settings";
+import DisplayError from './components/displayError';
 
 import PWABadge from './components/PWABadge.jsx'
+
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 

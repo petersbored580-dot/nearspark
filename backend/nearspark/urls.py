@@ -22,4 +22,5 @@ urlpatterns = [
 	path("savedOps/", include("savedOps.urls")),
     path("admin/", admin.site.urls),
     path('wel/', ReactView.as_view(), name="react-view"),
+    path('wel/<int:pk>/', ReactView.as_view()),
 ]

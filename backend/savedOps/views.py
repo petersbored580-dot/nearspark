@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from .models import React
 from .serializer import ReactSerializer
+from django.shortcuts import get_object_or_404
 
 from .models import OpportunityCard
 
@@ -41,3 +42,14 @@ class ReactView(APIView):
         if serializer.is_valid(raise_exception=True):
             serializer.save()
             return Response(serializer.data)
+
+    def patch(self, request, pk):
+        card = get_object_or_404(OpportunityCard, pk=pk)
+        serializer = ReactSerializer(card, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
+
+    def delete(self, request, pk):
+        get_object_or_404(OpportunityCard, pk=pk).delete()
+        return Response(status=204)
